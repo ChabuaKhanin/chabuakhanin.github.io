@@ -5,9 +5,9 @@
   window.SITE_CONFIG = {
     siteName: 'Chao Khanin Tipomia',
     domain: 'https://chabuakhanin.github.io', // Replace with your own custom domain anytime
-    upiId: 'chaokhanin@upi',                 // Replace with your real UPI ID for "Buy Me a Chai"
-    upiName: 'Chao Khanin Tipomia',
-    contactEmail: 'contact@chaokhanintipomia.com',
+    upiId: '9678997998-2@ybl',                 // Replace with your real UPI ID for "Buy Me a Chai"
+    upiName: 'Khanin Tipomia',
+    contactEmail: 'khanintipomia50@gmail.com',
     adsenseClient: '',                       // Optional: paste "ca-pub-XXXXXXXXXXXXXXXX" to enable ads
   };
 
