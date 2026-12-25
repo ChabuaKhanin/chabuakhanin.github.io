@@ -4,10 +4,10 @@
   /* ---------- Editable Site Config (Update Your UPI / Domain / AdSense Here!) ---------- */
   window.SITE_CONFIG = {
     siteName: 'Chao Khanin Tipomia',
-    domain: 'https://chabuakhanin.github.io', // Replace with your own custom domain anytime
-    upiId: 'chaokhanin@upi',                 // Replace with your real UPI ID for "Buy Me a Chai"
-    upiName: 'Chao Khanin Tipomia',
-    contactEmail: 'contact@chaokhanintipomia.com',
+    domain: 'https://chao-khanin-tipomia.in',
+    upiId: '9678997998-2@ybl',                 // Real UPI ID for "Buy Me a Chai"
+    upiName: 'Khanin Tipomia',
+    contactEmail: 'khanintipomia50@gmail.com',
     adsenseClient: '',                       // Optional: paste "ca-pub-XXXXXXXXXXXXXXXX" to enable ads
   };
 

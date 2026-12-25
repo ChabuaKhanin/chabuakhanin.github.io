@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chabuakhanin.github.io/sitemap.xml
+Sitemap: https://chao-khanin-tipomia.in/sitemap.xml
