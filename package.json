@@ -1,0 +1,12 @@
+{
+  "name": "chao-khanin-tipomia",
+  "version": "7.0.0",
+  "description": "Chao Khanin Tipomia — 46 Free Offline Audio, PDF, Image & Smart Utility Tools",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

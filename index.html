@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chao Khanin Tipomia — 46 Free Offline Audio, PDF, Image &amp; Utility Tools</title>
+  <meta name="description" content="46 free offline Audio, PDF, Image &amp; Smart Utility tools: Audio Cutter, Video to MP3, Voice Recorder, Protect PDF (AES-256), Exam Photo KB maker, UPI QR &amp; ZIP." />
+  <meta name="theme-color" content="#e5322d" />
+  <meta property="og:title" content="Chao Khanin Tipomia — 46 Free Offline Tools" />
+  <meta property="og:description" content="Cut, merge, compress, convert Audio, PDF &amp; Image files 100% privately in your browser. Zero uploads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chabuakhanin.github.io/" />
+  <link rel="canonical" href="https://chabuakhanin.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e5322d'/%3E%3Cpath d='M14 27v10M23 18v28M32 12v40M41 21v22M50 27v10' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
+  <!-- Optional Google AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your ID when approved -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Chao Khanin Tipomia",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web, Android, iOS, Windows, macOS",
+        "description": "46 free offline browser-based Audio, PDF, Image & Utility tools with zero server uploads.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my Audio, PDF, and Exam Photo files uploaded anywhere?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. All 46 tools run 100% locally in your browser. 0 bytes are uploaded to any server." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Exam Photo & Signature Maker hit exact KB limits?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Presets for SSC Photo (20-50 KB), SSC Signature (10-20 KB), UPSC, NEET, PAN, and Passport target your exact KB range offline." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I lock a PDF with AES-256 password offline?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Protect / Unlock PDF applies real AES-256 or RC4 128-bit password protection directly in your browser." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Sticky Frosted Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" onclick="App.go('home')" aria-label="Chao Khanin Tipomia Home">
+        <span class="brand-text">
+          <span class="brand-name" data-text="Chao Khanin Tipomia">Chao Khanin Tipomia</span>
+          <span class="brand-underline" aria-hidden="true"></span>
+          <span class="brand-sub">Audio • PDF • Image • Utils</span>
+        </span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-btn active" data-nav="home" data-i18n="navAll" onclick="App.go('home');App.setCategory('all')">All Tools</button>
+        <button class="nav-btn" data-nav="audio-tab" data-i18n="navAudio" onclick="App.go('home');App.setCategory('audio')">Audio</button>
+        <button class="nav-btn" data-nav="pdf-tab" data-i18n="navPdf" onclick="App.go('home');App.setCategory('pdf')">PDF Suite</button>
+        <button class="nav-btn" data-nav="img-tab" data-i18n="navImg" onclick="App.go('home');App.setCategory('image')">Image Suite</button>
+        <button class="nav-btn" data-nav="utils-tab" data-i18n="navUtils" onclick="App.go('home');App.setCategory('utils')">Utilities</button>
+      </nav>
+
+      <div class="header-right">
+        <button class="install-app-btn" onclick="PwaInstall.trigger()" title="Install Chao Khanin Tipomia as an offline app">⬇ Install App</button>
+        <button id="langToggleBtn" class="lang-toggle-btn" onclick="App.toggleLang()" title="Switch English / Hindi">हिंदी</button>
+        <div class="offline-badge" title="46 tools running completely offline on your device">
+          <span class="offline-dot"></span>
+          <span class="badge-label" data-i18n="offlineBadge">100% Offline</span>
+        </div>
+        <button id="themeToggleBtn" class="theme-btn" onclick="App.toggleTheme()" aria-label="Toggle dark mode" title="Switch light / dark theme">
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="themeIconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        <button class="theme-btn" onclick="App.toggleMegaMenu(true)" aria-label="All 46 tools menu" title="Browse all 46 tools">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-Over Mega Menu -->
+  <div id="megaBackdrop" class="mega-backdrop" onclick="if(event.target===this)App.toggleMegaMenu(false)">
+    <aside class="mega-panel" aria-label="All tools menu">
+      <div class="mega-head">
+        <h3 data-i18n="megaTitle">All 46 Studio Tools</h3>
+        <button class="icon-btn" onclick="App.toggleMegaMenu(false)" aria-label="Close menu">✕</button>
+      </div>
+      <div id="megaMenuContent"></div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-aurora" aria-hidden="true">
+          <span class="aurora-orb orb-1"></span>
+          <span class="aurora-orb orb-2"></span>
+          <span class="aurora-orb orb-3"></span>
+        </div>
+        <div class="container hero-content">
+          <div class="hero-kicker">
+            <span class="hero-kicker-dot"></span>
+            <span data-i18n="heroKicker">46 Offline Tools • Audio + PDF + Image + Utilities • Zero Uploads</span>
+          </div>
+          <h1 data-i18n-html="heroTitle">Every <span class="accent-text">Audio, PDF &amp; Image</span> tool in one place.</h1>
+          <p class="hero-sub" data-i18n="heroSub">Cut, merge, compress, record voice, extract Video to MP3, lock PDFs with AES-256, resize Exam Photos to exact KB, make UPI QR codes &amp; edit photos — 100% offline.</p>
+          <div class="hero-actions">
+            <button class="hero-cta-primary" onclick="document.getElementById('suiteToolbarAnchor').scrollIntoView({behavior:'smooth'})">
+              <span data-i18n="ctaBrowse">Browse All 46 Tools</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </button>
+            <button class="hero-cta-secondary" onclick="App.toggleMegaMenu(true)" data-i18n="ctaMenu">
+              Quick Menu ☰
+            </button>
+          </div>
+          <div class="trust-strip">
+            <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 6 Audio</span>
+            <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 22 PDF</span>
+            <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 14 Image</span>
+            <span class="trust-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> 4 Pro Utils</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs + Live Search + All Categorized Tools -->
+      <div id="suiteToolbarAnchor" class="tools-section">
+        <div class="container">
+          <div class="suite-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter tool categories">
+              <button class="filter-tab active" data-cat="all" data-i18n="tabAll" onclick="App.setCategory('all')">All (46)</button>
+              <button class="filter-tab" data-cat="audio" data-i18n="tabAudio" onclick="App.setCategory('audio')">Audio (6)</button>
+              <button class="filter-tab" data-cat="pdf" data-i18n="tabPdf" onclick="App.setCategory('pdf')">PDF Suite (22)</button>
+              <button class="filter-tab" data-cat="image" data-i18n="tabImg" onclick="App.setCategory('image')">Image Suite (14)</button>
+              <button class="filter-tab" data-cat="utils" data-i18n="tabUtils" onclick="App.setCategory('utils')">Utilities (4)</button>
+            </div>
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="toolSearchInput" class="search-input" type="search" placeholder="Search 46 tools… e.g. lock, mic, video, qr" oninput="App.onSearch(this.value)" />
+            </div>
+          </div>
+
+          <!-- Pinned Favorites Bar -->
+          <div id="favorites-host"></div>
+
+          <!-- Audio Studio Category -->
+          <div id="cat-audio" class="cat-block" data-cat-block="audio">
+            <div class="cat-header">
+              <span class="cat-title" style="--cat-color:#e5322d;"><span class="cat-dot"></span>Audio Studio</span>
+              <span class="cat-count">4 tools</span>
+            </div>
+            <div class="tools-grid">
+              <button class="tool-card" data-search="audio cutter trim mp3 wav waveform fade" style="--accent:#e5322d;--accent-soft:var(--brand-soft);" onclick="App.go('cutter')">
+                <div class="tool-card-top">
+                  <div class="tool-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+                  </div>
+                  <span class="tool-badge">Waveform</span>
+                </div>
+                <h3>Audio Cutter</h3>
+                <p>Trim songs, ringtones, or recordings with visual waveform handles, keep/remove mode, and smooth fade-in/out.</p>
+                <div class="tool-card-foot"><span>Open Audio Cutter</span><span class="tool-arrow">→</span></div>
+              </button>
+
+              <button class="tool-card" data-search="audio merger join combine mp3 wav crossfade" style="--accent:#2563eb;--accent-soft:var(--blue-soft);" onclick="App.go('merger')">
+                <div class="tool-card-top">
+                  <div class="tool-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  </div>
+                  <span class="tool-badge">Multi-Track</span>
+                </div>
+                <h3>Audio Merger</h3>
+                <p>Combine multiple audio clips into one seamless track. Drag to reorder and add gaps or crossfade.</p>
+                <div class="tool-card-foot"><span>Open Audio Merger</span><span class="tool-arrow">→</span></div>
+              </button>
+
+              <button class="tool-card" data-search="audio compressor shrink reduce size mp3 bitrate" style="--accent:#16a34a;--accent-soft:var(--green-soft);" onclick="App.go('compressor')">
+                <div class="tool-card-top">
+                  <div class="tool-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 9 6-6M15 9h5M15 9V4M9 15l-6 6M9 15H4M9 15v5"/></svg>
+                  </div>
+                  <span class="tool-badge">Size Saver</span>
+                </div>
+                <h3>Audio Compressor</h3>
+                <p>Shrink large audio files with Extreme, Recommended, or Less presets and side-by-side A/B preview.</p>
+                <div class="tool-card-foot"><span>Open Audio Compressor</span><span class="tool-arrow">→</span></div>
+              </button>
+
+              <button class="tool-card" data-search="audio converter mp3 wav ogg m4a flac format" style="--accent:#7c3aed;--accent-soft:var(--purple-soft);" onclick="App.go('converter')">
+                <div class="tool-card-top">
+                  <div class="tool-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                  </div>
+                  <span class="tool-badge">MP3 ↔ WAV</span>
+                </div>
+                <h3>Audio Converter</h3>
+                <p>Convert MP3, WAV, M4A, OGG, FLAC, or WebM into high-bitrate MP3 (up to 320 kbps) or lossless 16-bit WAV.</p>
+                <div class="tool-card-foot"><span>Open Audio Converter</span><span class="tool-arrow">→</span></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Extra Audio Tools (Video to MP3, Voice Recorder) -->
+          <div id="audio-extra-host"></div>
+
+          <!-- Dynamic PDF Categories (Organize, Optimize, Convert to PDF, Convert from PDF) -->
+          <div id="pdf-catalog-host"></div>
+
+          <!-- Dynamic Image Categories (Optimize, Create, Modify, Convert, Security) -->
+          <div id="img-catalog-host"></div>
+
+          <!-- Dynamic Pro PDF & Smart Utility Categories -->
+          <div id="pro-catalog-host"></div>
+
+          <div id="emptySearchMsg" class="empty-search hidden">
+            No tools matched your search. Try searching for <strong>lock</strong>, <strong>video</strong>, <strong>mic</strong>, <strong>exam</strong>, <strong>qr</strong>, or <strong>pdf</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Non-Intrusive Google AdSense Slot (Uncomment <ins> once approved) -->
+      <!-- <div class="ads-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins></div> -->
+
+      <!-- How It Works -->
+      <div class="steps-section">
+        <div class="container">
+          <div class="steps-card">
+            <div class="steps-header">
+              <h2 data-i18n="howTitle">One studio, zero uploads</h2>
+              <p data-i18n="howSub">Every Audio, PDF, Image &amp; Utility tool runs directly inside your browser.</p>
+            </div>
+            <div class="steps-grid">
+              <div class="step-item">
+                <span class="step-num">STEP 01</span>
+                <h4 data-i18n="step1Title">Pick any tool</h4>
+                <p data-i18n="step1Desc">Choose from 6 Audio, 22 PDF, 14 Image &amp; 4 Smart Utilities — or pin favorites with ★.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">STEP 02</span>
+                <h4 data-i18n="step2Title">Drop files locally</h4>
+                <p data-i18n="step2Desc">Preview waveforms, PDF pages, photos, QR codes, or ZIP contents — all offline with built-in demos.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">STEP 03</span>
+                <h4 data-i18n="step3Title">Chain &amp; download</h4>
+                <p data-i18n="step3Desc">Export real files or click a Next-Step chip to send straight into another tool without re-uploading.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="faq-section">
+        <div class="container">
+          <div class="faq-wrap">
+            <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>Are my Audio, PDF, Image &amp; Exam Photo files uploaded anywhere?
+                  <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body">No. All 46 tools run 100% locally in your browser — 0 bytes are ever uploaded to any server.</div>
+              </details>
+              <details class="faq-item">
+                <summary>Does Exam Photo &amp; Signature Maker hit exact KB limits?
+                  <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body">Yes! Pick presets like SSC Photo (20–50 KB), SSC Signature (10–20 KB), UPSC, NEET, PAN, or Passport — our binary-search JPEG compressor targets your exact KB range and can even stamp your Name &amp; Date strip.</div>
+              </details>
+              <details class="faq-item">
+                <summary>Can I lock or unlock password-protected PDFs offline?
+                  <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body">Yes! Protect / Unlock PDF uses real AES-256 (or RC4 128-bit) encryption locally via <code>pdf-encrypt.umd.js</code>. Your password never leaves your browser.</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC PDF TOOL VIEW -->
+    <section id="view-pdf-tool" class="view">
+      <div class="tool-page">
+        <div class="container">
+          <button class="tool-breadcrumb" onclick="App.go('home')">← All 46 Tools</button>
+          <div id="pdf-tool-host"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC IMAGE TOOL VIEW -->
+    <section id="view-img-tool" class="view">
+      <div class="tool-page">
+        <div class="container">
+          <button class="tool-breadcrumb" onclick="App.go('home')">← All 46 Tools</button>
+          <div id="img-tool-host"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC PRO UTILITY & PDF PRO VIEW -->
+    <section id="view-pro-tool" class="view">
+      <div class="tool-page">
+        <div class="container">
+          <button class="tool-breadcrumb" onclick="App.go('home')">← All 46 Tools</button>
+          <div id="pro-tool-host"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC EXTRA TOOLS VIEW (Protect PDF, Video to MP3, Voice Recorder, Before/After) -->
+    <section id="view-extra-tool" class="view">
+      <div class="tool-page">
+        <div class="container">
+          <button class="tool-breadcrumb" onclick="App.go('home')">← All 46 Tools</button>
+          <div id="extra-tool-host"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIO CUTTER VIEW -->
+    <section id="view-cutter" class="view" style="--tool-accent:#e5322d;--tool-soft:var(--brand-soft);">
+      <div class="tool-page">
+        <div class="container">
+          <button class="tool-breadcrumb" onclick="App.go('home')">← All 46 Tools</button>
+          <div class="tool-header">
+            <div class="tool-header-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+            </div>
+            <h1>Audio Cutter</h1>
+            <p>Drag handles on the waveform to trim or remove any section. Add fade-in &amp; fade-out and export cleanly.</p>
+          </div>
+          <div id="cutter-dropzone" class="dropzone-card" onclick="document.getElementById('cutter-input').click()">
+            <input id="cutter-input" type="file" accept="audio/*" class="hidden" />
+            <div class="drop-icon-circle">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div><button type="button" class="dropzone-btn">Select Audio File</button></div>
+            <div class="dropzone-hint">or drag and drop your file anywhere in this box</div>
+            <div class="dropzone-formats">MP3 • WAV • M4A • OGG • FLAC • AAC • WEBM</div>
+            <div class="sample-row" onclick="event.stopPropagation()">
+              <span style="font-size:13px;color:var(--text-muted);">No audio file handy?</span>
+              <button type="button" class="btn-ghost" onclick="App.loadDemo('cutter')">Try with sample melody</button>
+            </div>
+          </div>
+          <div id="cutter-workspace" class="workspace hidden">
+            <div class="workspace-topbar">
+              <div class="file-summary">
+                <div class="file-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+                <div><div id="cutter-file-name" class="file-meta-name">—</div><div id="cutter-file-meta" class="file-meta-sub">—</div></div>
+              </div>
+              <button class="btn-ghost" onclick="Cutter.reset()">Change file</button>
+            </div>
+            <div class="workspace-body">
+              <div class="waveform-wrap">
+                <div id="cutter-wf-box" class="waveform-canvas-box">
+                  <canvas id="cutter-canvas"></canvas>
+                  <div id="cutter-handle-start" class="wf-handle" style="--handle-color:#ff5a4f;"><span class="wf-handle-grip"></span></div>
+                  <div id="cutter-handle-end" class="wf-handle" style="--handle-color:#38bdf8;"><span class="wf-handle-grip"></span></div>
+                </div>
+                <div class="wf-time-row"><span>00:00.0</span><span id="cutter-cursor-time">Cursor: 00:00.0</span><span id="cutter-total-time">00:00.0</span></div>
+              </div>
+              <div class="transport-row">
+                <div class="transport-btns">
+                  <button id="cutter-play-btn" class="btn-play" onclick="Cutter.togglePlay()">▶ Play Selection</button>
+                  <button class="btn-ghost" onclick="Cutter.selectAll()">Select All</button>
+                </div>
+                <div id="cutter-duration-pill" class="selection-pill">Output: 00:00.0</div>
+              </div>
+              <div class="controls-grid">
+                <div class="field"><label>Edit Mode</label><div class="segmented"><button id="cutter-mode-keep" class="seg-btn active" onclick="Cutter.setMode('keep')">Keep</button><button id="cutter-mode-remove" class="seg-btn" onclick="Cutter.setMode('remove')">Remove</button></div></div>
+                <div class="field"><label>Start (sec)</label><input id="cutter-start-input" class="input" type="number" step="0.1" min="0" /></div>
+                <div class="field"><label>End (sec)</label><input id="cutter-end-input" class="input" type="number" step="0.1" min="0" /></div>
+                <div class="field"><label>Export Format</label><select id="cutter-format" class="select"><option value="mp3">MP3 (192 kbps)</option><option value="mp3-128">MP3 (128 kbps)</option><option value="wav">WAV (Lossless 16-bit)</option></select></div>
+              </div>
+              <div class="controls-grid">
+                <div class="field"><label>Fade In <span id="cutter-fadein-val" class="val">0.0s</span></label><input id="cutter-fadein" type="range" min="0" max="5" step="0.1" value="0" /></div>
+                <div class="field"><label>Fade Out <span id="cutter-fadeout-val" class="val">0.0s</span></label><input id="cutter-fadeout" type="range" min="0" max="5" step="0.1" value="0" /></div>
+              </div>
+            </div>
+            <div class="action-bar">
+              <div class="action-note">Tip: Press <strong>Space</strong> to preview your cut. Drag red/blue handles on the waveform.</div>
+              <button class="btn-primary" onclick="Cutter.process()">Cut Audio →</button>
+            </div>
+          </div>
+          <div id="cutter-result" class="result-card hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIO MERGER VIEW -->
+    <section id="view-merger" class="view" style="--tool-accent:#2563eb;--tool-soft:var(--blue-soft);">
+      <div class="tool-page">
+        <div class="container">
+          <button class="tool-breadcrumb" onclick="App.go('home')">← All 46 Tools</button>
+          <div class="tool-header">
+            <div class="tool-header-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            </div>
+            <h1>Audio Merger</h1>
+            <p>Combine two or more audio tracks into one seamless file. Reorder clips, add gaps, or crossfade smoothly.</p>
+          </div>
+          <div id="merger-dropzone" class="dropzone-card" onclick="document.getElementById('merger-input').click()">
+            <input id="merger-input" type="file" accept="audio/*" multiple class="hidden" />
+            <div class="drop-icon-circle">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div><button type="button" class="dropzone-btn">Select Audio Files</button></div>
+            <div class="dropzone-hint">select 2 or more files — mixed formats supported</div>
+            <div class="dropzone-formats">MP3 • WAV • M4A • OGG • FLAC • AAC • WEBM</div>
+            <div class="sample-row" onclick="event.stopPropagation()">
+              <span style="font-size:13px;color:var(--text-muted);">Want a quick preview?</span>
+              <button type="button" class="btn-ghost" onclick="App.loadDemo('merger')">Load 2 sample clips</button>
+            </div>
+          </div>
+          <div id="merger-workspace" class="workspace hidden">
+            <div class="workspace-topbar">
+              <div class="file-summary">
+                <div class="file-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13"/></svg></div>
+                <div><div id="merger-count-label" class="file-meta-name">0 clips loaded</div><div id="merger-total-meta" class="file-meta-sub">Total duration: 00:00.0</div></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-ghost" onclick="document.getElementById('merger-input').click()">+ Add more</button>
+                <button class="btn-ghost" onclick="Merger.reset()">Clear all</button>
+              </div>
+            </div>
+            <div class="workspace-body">
+              <div id="merger-track-list" class="track-list"></div>
+              <div class="controls-grid">
+                <div class="field"><label>Gap Between Tracks <span id="merger-gap-val" class="val">0.0s</span></label><input id="merger-gap" type="range" min="0" max="5" step="0.5" value="0" /></div>
+                <div class="field"><label>Crossfade <span id="merger-xfade-val" class="val">0.0s</span></label><input id="merger-xfade" type="range" min="0" max="3" step="0.5" value="0" /></div>
+                <div class="field"><label>Export Format</label><select id="merger-format" class="select"><option value="mp3-192">MP3 (192 kbps)</option><option value="mp3-128">MP3 (128 kbps)</option><option value="wav">WAV (Lossless 16-bit)</option></select></div>
+              </div>
+            </div>
+            <div class="action-bar">
+              <div class="action-note">Drag the track number badge or use <strong>↑ ↓</strong> arrows to reorder clips.</div>
+              <button id="merger-submit-btn" class="btn-primary" onclick="Merger.process()">Merge Audio →</button>
+            </div>
+          </div>
+          <div id="merger-result" class="result-card hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIO COMPRESSOR VIEW -->
+    <section id="view-compressor" class="view" style="--tool-accent:#16a34a;--tool-soft:var(--green-soft);">
+      <div class="tool-page">
+        <div class="container">
+          <button class="tool-breadcrumb" onclick="App.go('home')">← All 46 Tools</button>
+          <div class="tool-header">
+            <div class="tool-header-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 9 6-6M15 9h5M15 9V4M9 15l-6 6M9 15H4M9 15v5"/></svg>
+            </div>
+            <h1>Audio Compressor</h1>
+            <p>Shrink large audio files dramatically while keeping clear sound. Choose a preset or dial in your exact bitrate.</p>
+          </div>
+          <div id="comp-dropzone" class="dropzone-card" onclick="document.getElementById('comp-input').click()">
+            <input id="comp-input" type="file" accept="audio/*" class="hidden" />
+            <div class="drop-icon-circle">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div><button type="button" class="dropzone-btn">Select Audio File</button></div>
+            <div class="dropzone-hint">or drag and drop your audio file here</div>
+            <div class="dropzone-formats">COMPRESSES WAV • FLAC • M4A • MP3 • OGG • AAC → COMPACT MP3</div>
+            <div class="sample-row" onclick="event.stopPropagation()">
+              <span style="font-size:13px;color:var(--text-muted);">No audio file handy?</span>
+              <button type="button" class="btn-ghost" onclick="App.loadDemo('compressor')">Try with sample WAV</button>
+            </div>
+          </div>
+          <div id="comp-workspace" class="workspace hidden">
+            <div class="workspace-topbar">
+              <div class="file-summary">
+                <div class="file-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+                <div><div id="comp-file-name" class="file-meta-name">—</div><div id="comp-file-meta" class="file-meta-sub">—</div></div>
+              </div>
+              <button class="btn-ghost" onclick="Compressor.reset()">Change file</button>
+            </div>
+            <div class="workspace-body">
+              <div class="preset-grid">
+                <button class="preset-card" data-preset="extreme" onclick="Compressor.selectPreset('extreme')">
+                  <div class="preset-head"><span class="preset-title">Extreme</span></div>
+                  <div class="preset-dots"><span class="preset-dot filled"></span><span class="preset-dot filled"></span><span class="preset-dot filled"></span></div>
+                  <div class="preset-desc">Smallest possible file size. Ideal for voice notes and WhatsApp sharing.</div>
+                  <div class="preset-spec">48 kbps • Mono • 22 kHz</div>
+                </button>
+                <button class="preset-card active" data-preset="recommended" onclick="Compressor.selectPreset('recommended')">
+                  <div class="preset-head"><span class="preset-title">Recommended</span><span class="preset-badge">Best</span></div>
+                  <div class="preset-dots"><span class="preset-dot filled"></span><span class="preset-dot filled"></span><span class="preset-dot"></span></div>
+                  <div class="preset-desc">Balanced clarity and compact file size for everyday music and podcasts.</div>
+                  <div class="preset-spec">96 kbps • Stereo • 44.1 kHz</div>
+                </button>
+                <button class="preset-card" data-preset="less" onclick="Compressor.selectPreset('less')">
+                  <div class="preset-head"><span class="preset-title">Less</span></div>
+                  <div class="preset-dots"><span class="preset-dot filled"></span><span class="preset-dot"></span><span class="preset-dot"></span></div>
+                  <div class="preset-desc">High-fidelity clarity with moderate file size reduction.</div>
+                  <div class="preset-spec">160 kbps • Stereo • 44.1 kHz</div>
+                </button>
+              </div>
+              <div class="controls-grid">
+                <div class="field"><label>Custom Bitrate <span id="comp-bitrate-val" class="val">96 kbps</span></label><input id="comp-bitrate" type="range" min="32" max="256" step="16" value="96" /></div>
+                <div class="field"><label>Sample Rate</label><select id="comp-sr" class="select"><option value="22050">22,050 Hz (Smallest)</option><option value="32000">32,000 Hz (Balanced)</option><option value="44100" selected>44,100 Hz (CD Quality)</option></select></div>
+                <div class="field"><label>Channels</label><select id="comp-ch" class="select"><option value="1">Mono (Smaller size)</option><option value="2" selected>Stereo (Full width)</option></select></div>
+              </div>
+              <div class="estimate-banner">
+                <div>Original: <strong id="comp-orig-size">—</strong></div>
+                <div>Estimated Output: <strong id="comp-est-size">—</strong></div>
+                <div>Savings: <strong id="comp-est-save" class="highlight">—</strong></div>
+              </div>
+              <audio id="comp-orig-audio" class="preview-audio" controls></audio>
+            </div>
+            <div class="action-bar">
+              <div class="action-note">Side-by-side A/B player shown immediately after compression.</div>
+              <button class="btn-primary" onclick="Compressor.process()">Compress Audio →</button>
+            </div>
+          </div>
+          <div id="comp-result" class="result-card hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIO CONVERTER VIEW -->
+    <section id="view-converter" class="view" style="--tool-accent:#7c3aed;--tool-soft:var(--purple-soft);">
+      <div class="tool-page">
+        <div class="container">
+          <button class="tool-breadcrumb" onclick="App.go('home')">← All 46 Tools</button>
+          <div class="tool-header">
+            <div class="tool-header-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </div>
+            <h1>Audio Converter</h1>
+            <p>Convert between crisp MP3 and uncompressed 16-bit WAV offline with custom quality and sample rate controls.</p>
+          </div>
+          <div id="conv-dropzone" class="dropzone-card" onclick="document.getElementById('conv-input').click()">
+            <input id="conv-input" type="file" accept="audio/*" class="hidden" />
+            <div class="drop-icon-circle">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div><button type="button" class="dropzone-btn">Select Audio File</button></div>
+            <div class="dropzone-hint">or drag and drop your audio file here</div>
+            <div class="dropzone-formats">MP3 • WAV • M4A • OGG • FLAC • AAC • WEBM → MP3 / WAV</div>
+            <div class="sample-row" onclick="event.stopPropagation()">
+              <span style="font-size:13px;color:var(--text-muted);">No audio file handy?</span>
+              <button type="button" class="btn-ghost" onclick="App.loadDemo('converter')">Try with sample audio</button>
+            </div>
+          </div>
+          <div id="conv-workspace" class="workspace hidden">
+            <div class="workspace-topbar">
+              <div class="file-summary">
+                <div class="file-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/></svg></div>
+                <div><div id="conv-file-name" class="file-meta-name">—</div><div id="conv-file-meta" class="file-meta-sub">—</div></div>
+              </div>
+              <button class="btn-ghost" onclick="Converter.reset()">Change file</button>
+            </div>
+            <div class="workspace-body">
+              <div class="controls-grid">
+                <div class="field"><label>Target Format</label><div class="segmented"><button id="conv-fmt-mp3" class="seg-btn active" onclick="Converter.setFormat('mp3')">MP3</button><button id="conv-fmt-wav" class="seg-btn" onclick="Converter.setFormat('wav')">WAV (Lossless)</button></div></div>
+                <div id="conv-bitrate-wrap" class="field"><label>MP3 Bitrate</label><select id="conv-bitrate" class="select"><option value="64">64 kbps (Voice)</option><option value="128">128 kbps (Standard)</option><option value="192" selected>192 kbps (High)</option><option value="256">256 kbps (Very High)</option><option value="320">320 kbps (Studio Max)</option></select></div>
+                <div class="field"><label>Sample Rate</label><select id="conv-sr" class="select"><option value="22050">22,050 Hz</option><option value="32000">32,000 Hz</option><option value="44100" selected>44,100 Hz</option><option value="48000">48,000 Hz</option></select></div>
+                <div class="field"><label>Channels</label><select id="conv-ch" class="select"><option value="1">Mono</option><option value="2" selected>Stereo</option></select></div>
+              </div>
+              <audio id="conv-orig-audio" class="preview-audio" controls></audio>
+            </div>
+            <div class="action-bar">
+              <div class="action-note">Fast, lossless-ready conversion directly in your browser.</div>
+              <button class="btn-primary" onclick="Converter.process()">Convert Now →</button>
+            </div>
+          </div>
+          <div id="conv-result" class="result-card hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Processing Modal -->
+  <div id="progressModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
+    <div class="modal-card">
+      <div class="spinner"></div>
+      <h3 id="progressTitle" style="font-size:19px;font-weight:800;">Processing…</h3>
+      <p id="progressSub" style="font-size:13.5px;color:var(--text-muted);margin-top:4px;">Everything runs locally on your device</p>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="progressText" class="progress-text">0%</div>
+      <button class="btn-ghost" onclick="AudioEngine.cancel()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Legal / Contact / Chai / Install Modal -->
+  <div id="siteModalBackdrop" class="modal-backdrop" onclick="if(event.target===this)SiteModals.close()">
+    <div class="modal-card" style="max-width:480px;text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 id="siteModalTitle" style="font-size:19px;font-weight:850;">Info</h3>
+        <button class="icon-btn" onclick="SiteModals.close()" aria-label="Close modal">✕</button>
+      </div>
+      <div id="siteModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name footer-wordmark">Chao Khanin Tipomia</span>
+      </div>
+      <div class="footer-links">
+        <button onclick="SiteModals.open('privacy')">Privacy Policy</button>
+        <button onclick="SiteModals.open('terms')">Terms</button>
+        <button onclick="SiteModals.open('contact')">Contact</button>
+        <a href="/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+        <button class="chai-btn" onclick="SiteModals.open('chai')">☕ Buy Me a Chai</button>
+      </div>
+      <div class="footer-meta">46 Offline Tools • 0 Bytes Uploaded</div>
+    </div>
+  </footer>
+
+  <!-- Local Offline Vendor Libraries (Root-relative for clean SEO routes!) -->
+  <script src="/vendor/lame.min.js"></script>
+  <script src="/vendor/pdf-lib.min.js"></script>
+  <script src="/vendor/pdf-encrypt.umd.js"></script>
+  <script src="/vendor/pdf.min.js"></script>
+  <script src="/vendor/jszip.min.js"></script>
+  <script src="/vendor/mammoth.browser.min.js"></script>
+  <script src="/vendor/xlsx.full.min.js"></script>
+  <script src="/vendor/pptxgen.min.js"></script>
+  <script src="/vendor/docx.iife.js"></script>
+  <script src="/vendor/html2canvas.min.js"></script>
+  <script src="/vendor/qrcode.js"></script>
+  <script src="/vendor/jsQR.js"></script>
+  <script src="/pdf-tools.js?v=7"></script>
+  <script src="/img-tools.js?v=7"></script>
+  <script src="/pro-tools.js?v=7"></script>
+  <script src="/extra-tools.js?v=7"></script>
+  <script src="/app.js?v=7"></script>
+</body>
+</html>
