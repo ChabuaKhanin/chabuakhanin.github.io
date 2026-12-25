@@ -1807,21 +1807,30 @@ input[type="range"] {
 .suite-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
 }
 
+/* Desktop already has category tabs in the top header; keep filter-tabs for mobile only */
 .filter-tabs {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 13px;
   padding: 5px;
   box-shadow: var(--shadow-xs);
+}
+
+@media (max-width: 900px) {
+  .filter-tabs {
+    display: flex;
+    width: 100%;
+  }
 }
 
 .filter-tab {
@@ -1851,7 +1860,7 @@ input[type="range"] {
   position: relative;
   min-width: 240px;
   flex: 1;
-  max-width: 320px;
+  max-width: 520px;
 }
 
 .search-box svg {
