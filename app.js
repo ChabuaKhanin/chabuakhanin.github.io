@@ -1328,7 +1328,7 @@
         faqTitle: 'Frequently asked questions', favTitle: 'Pinned Favorites',
         faqWhatQ: 'What can I do with Chao Khanin Tipomia?',
         faqWhatA: 'Cut, merge, compress, record voice, extract Video to MP3, lock PDFs with AES-256, resize Exam Photos to exact KB, make UPI QR codes & edit photos — 100% offline.',
-        creditBy: 'Built & Designed by',
+        creditBy: 'Build & Designed by',
       },
       hi: {
         navAll: 'सभी टूल्स', navAudio: 'ऑडियो', navPdf: 'PDF टूल्स', navImg: 'इमेज टूल्स', navUtils: 'यूटिलिटीज़',
