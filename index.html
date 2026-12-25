@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://chabuakhanin.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e5322d'/%3E%3Cpath d='M14 27v10M23 18v28M32 12v40M41 21v22M50 27v10' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
   <!-- Optional Google AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your ID when approved -->
   <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
   <script type="application/ld+json">
@@ -66,10 +66,10 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <button class="nav-btn active" data-nav="home" data-i18n="navAll" onclick="App.go('home');App.setCategory('all')">All Tools</button>
-        <button class="nav-btn" data-nav="audio-tab" data-i18n="navAudio" onclick="App.go('home');App.setCategory('audio')">Audio</button>
-        <button class="nav-btn" data-nav="pdf-tab" data-i18n="navPdf" onclick="App.go('home');App.setCategory('pdf')">PDF Suite</button>
-        <button class="nav-btn" data-nav="img-tab" data-i18n="navImg" onclick="App.go('home');App.setCategory('image')">Image Suite</button>
-        <button class="nav-btn" data-nav="utils-tab" data-i18n="navUtils" onclick="App.go('home');App.setCategory('utils')">Utilities</button>
+        <button class="nav-btn" data-nav="audio-tab" data-i18n="navAudio" onclick="App.go('home');App.setCategory('audio', true)">Audio</button>
+        <button class="nav-btn" data-nav="pdf-tab" data-i18n="navPdf" onclick="App.go('home');App.setCategory('pdf', true)">PDF Suite</button>
+        <button class="nav-btn" data-nav="img-tab" data-i18n="navImg" onclick="App.go('home');App.setCategory('image', true)">Image Suite</button>
+        <button class="nav-btn" data-nav="utils-tab" data-i18n="navUtils" onclick="App.go('home');App.setCategory('utils', true)">Utilities</button>
       </nav>
 
       <div class="header-right">
@@ -118,12 +118,7 @@
           <span class="aurora-orb orb-3"></span>
         </div>
         <div class="container hero-content">
-          <div class="hero-kicker">
-            <span class="hero-kicker-dot"></span>
-            <span data-i18n="heroKicker">46 Offline Tools • Audio + PDF + Image + Utilities • Zero Uploads</span>
-          </div>
           <h1 data-i18n-html="heroTitle">Every <span class="accent-text">Audio, PDF &amp; Image</span> tool in one place.</h1>
-          <p class="hero-sub" data-i18n="heroSub">Cut, merge, compress, record voice, extract Video to MP3, lock PDFs with AES-256, resize Exam Photos to exact KB, make UPI QR codes &amp; edit photos — 100% offline.</p>
           <div class="hero-actions">
             <button class="hero-cta-primary" onclick="document.getElementById('suiteToolbarAnchor').scrollIntoView({behavior:'smooth'})">
               <span data-i18n="ctaBrowse">Browse All 46 Tools</span>
@@ -148,10 +143,10 @@
           <div class="suite-toolbar">
             <div class="filter-tabs" role="tablist" aria-label="Filter tool categories">
               <button class="filter-tab active" data-cat="all" data-i18n="tabAll" onclick="App.setCategory('all')">All (46)</button>
-              <button class="filter-tab" data-cat="audio" data-i18n="tabAudio" onclick="App.setCategory('audio')">Audio (6)</button>
-              <button class="filter-tab" data-cat="pdf" data-i18n="tabPdf" onclick="App.setCategory('pdf')">PDF Suite (22)</button>
-              <button class="filter-tab" data-cat="image" data-i18n="tabImg" onclick="App.setCategory('image')">Image Suite (14)</button>
-              <button class="filter-tab" data-cat="utils" data-i18n="tabUtils" onclick="App.setCategory('utils')">Utilities (4)</button>
+              <button class="filter-tab" data-cat="audio" data-i18n="tabAudio" onclick="App.setCategory('audio', true)">Audio (6)</button>
+              <button class="filter-tab" data-cat="pdf" data-i18n="tabPdf" onclick="App.setCategory('pdf', true)">PDF Suite (22)</button>
+              <button class="filter-tab" data-cat="image" data-i18n="tabImg" onclick="App.setCategory('image', true)">Image Suite (14)</button>
+              <button class="filter-tab" data-cat="utils" data-i18n="tabUtils" onclick="App.setCategory('utils', true)">Utilities (4)</button>
             </div>
             <div class="search-box">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -276,6 +271,12 @@
             <h2 data-i18n="faqTitle">Frequently asked questions</h2>
             <div class="faq-list">
               <details class="faq-item" open>
+                <summary><span data-i18n="faqWhatQ">What can I do with Chao Khanin Tipomia?</span>
+                  <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="faq-body" data-i18n="faqWhatA">Cut, merge, compress, record voice, extract Video to MP3, lock PDFs with AES-256, resize Exam Photos to exact KB, make UPI QR codes &amp; edit photos — 100% offline.</div>
+              </details>
+              <details class="faq-item">
                 <summary>Are my Audio, PDF, Image &amp; Exam Photo files uploaded anywhere?
                   <span class="faq-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></span>
                 </summary>
@@ -621,14 +622,14 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-brand">
+      <div class="footer-brand footer-credit">
+        <span class="credit-label" data-i18n="creditBy">Built &amp; Designed by</span>
         <span class="brand-name footer-wordmark">Chao Khanin Tipomia</span>
       </div>
       <div class="footer-links">
         <button onclick="SiteModals.open('privacy')">Privacy Policy</button>
         <button onclick="SiteModals.open('terms')">Terms</button>
         <button onclick="SiteModals.open('contact')">Contact</button>
-        <a href="/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
         <button class="chai-btn" onclick="SiteModals.open('chai')">☕ Buy Me a Chai</button>
       </div>
       <div class="footer-meta">46 Offline Tools • 0 Bytes Uploaded</div>
@@ -652,6 +653,6 @@
   <script src="/img-tools.js?v=7"></script>
   <script src="/pro-tools.js?v=7"></script>
   <script src="/extra-tools.js?v=7"></script>
-  <script src="/app.js?v=7"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>

@@ -1317,9 +1317,7 @@
       en: {
         navAll: 'All Tools', navAudio: 'Audio', navPdf: 'PDF Suite', navImg: 'Image Suite', navUtils: 'Utilities',
         offlineBadge: '100% Offline', megaTitle: 'All 46 Studio Tools',
-        heroKicker: '46 Offline Tools • Audio + PDF + Image + Utilities • Zero Uploads',
         heroTitle: 'Every <span class="accent-text">Audio, PDF &amp; Image</span> tool in one place.',
-        heroSub: 'Cut, merge, compress, record voice, extract Video to MP3, lock PDFs with AES-256, resize Exam Photos to exact KB, make UPI QR codes & edit photos — 100% offline.',
         ctaBrowse: 'Browse All 46 Tools', ctaMenu: 'Quick Menu ☰',
         tabAll: 'All (46)', tabAudio: 'Audio (6)', tabPdf: 'PDF Suite (22)', tabImg: 'Image Suite (14)', tabUtils: 'Utilities (4)',
         searchPh: 'Search 46 tools… e.g. lock, mic, video, qr',
@@ -1328,13 +1326,14 @@
         step2Title: 'Drop files locally', step2Desc: 'Preview waveforms, PDF pages, photos, QR codes, or ZIP contents — all offline with built-in demos.',
         step3Title: 'Chain & download', step3Desc: 'Export real files or click a Next-Step chip to send straight into another tool without re-uploading.',
         faqTitle: 'Frequently asked questions', favTitle: 'Pinned Favorites',
+        faqWhatQ: 'What can I do with Chao Khanin Tipomia?',
+        faqWhatA: 'Cut, merge, compress, record voice, extract Video to MP3, lock PDFs with AES-256, resize Exam Photos to exact KB, make UPI QR codes & edit photos — 100% offline.',
+        creditBy: 'Built & Designed by',
       },
       hi: {
         navAll: 'सभी टूल्स', navAudio: 'ऑडियो', navPdf: 'PDF टूल्स', navImg: 'इमेज टूल्स', navUtils: 'यूटिलिटीज़',
         offlineBadge: '100% ऑफ़लाइन', megaTitle: 'सभी 46 स्टूडियो टूल्स',
-        heroKicker: '46 ऑफ़लाइन टूल्स • ऑडियो + PDF + इमेज + यूटिलिटी • जीरो अपलोड',
         heroTitle: 'सभी <span class="accent-text">Audio, PDF और Image</span> टूल्स एक ही जगह।',
-        heroSub: 'ऑडियो कट/मर्ज, वॉयस रिकॉर्डर, Video to MP3, PDF पासवर्ड लॉक (AES-256), साइन व वॉटरमार्क, एग्जाम फोटो (exact KB), UPI QR और फोटो एडिट — सब 100% ऑफ़लाइन।',
         ctaBrowse: 'सभी 46 टूल्स देखें', ctaMenu: 'क्विक मेन्यू ☰',
         tabAll: 'सभी (46)', tabAudio: 'ऑडियो (6)', tabPdf: 'PDF (22)', tabImg: 'इमेज (14)', tabUtils: 'यूटिलिटी (4)',
         searchPh: '46 टूल्स खोजें… जैसे lock, mic, video, qr',
@@ -1343,6 +1342,9 @@
         step2Title: 'फ़ाइल लोड करें', step2Desc: 'वेवफ़ॉर्म, PDF पेज, फोटो, QR या ZIP देखें — बिल्ट-इन सैंपल के साथ तुरंत टेस्ट करें।',
         step3Title: 'चेन करें व डाउनलोड करें', step3Desc: 'सीधे डाउनलोड करें या Next-Step बटन से दूसरे टूल में तुरंत भेजें।',
         faqTitle: 'अक्सर पूछे जाने वाले सवाल', favTitle: 'पिन किए गए पसंदीदा टूल्स',
+        faqWhatQ: 'Chao Khanin Tipomia पर मैं क्या-क्या कर सकता हूँ?',
+        faqWhatA: 'ऑडियो कट/मर्ज, वॉयस रिकॉर्डर, Video to MP3, PDF पासवर्ड लॉक (AES-256), साइन व वॉटरमार्क, एग्जाम फोटो (exact KB), UPI QR और फोटो एडिट — सब 100% ऑफ़लाइन।',
+        creditBy: 'डिज़ाइन और निर्माण:',
       },
     },
     initLang() {
@@ -1450,12 +1452,23 @@
     activeCat: 'all',
     searchQuery: '',
 
-    setCategory(cat) {
+    setCategory(cat, shouldScroll = false) {
       this.activeCat = cat;
       document.querySelectorAll('.filter-tab').forEach((t) => {
         t.classList.toggle('active', t.dataset.cat === cat);
       });
+      const navMap = { all: 'home', audio: 'audio-tab', pdf: 'pdf-tab', image: 'img-tab', utils: 'utils-tab' };
+      const activeNav = navMap[cat] || 'home';
+      document.querySelectorAll('.nav-links .nav-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.nav === activeNav);
+      });
       this.applyFilters();
+      if (shouldScroll) {
+        setTimeout(() => {
+          const anchor = document.getElementById('suiteToolbarAnchor');
+          if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 65);
+      }
     },
 
     onSearch(q) {

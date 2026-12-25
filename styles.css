@@ -3042,3 +3042,82 @@ input[type="range"] {
   padding: 0 24px;
   text-align: center;
 }
+
+/* Smooth anchor clearance beneath sticky header */
+#suiteToolbarAnchor {
+  scroll-margin-top: 76px;
+}
+
+/* Animated "Built & Designed by Chao Khanin Tipomia" footer signature */
+.footer-credit {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  position: relative;
+  padding-bottom: 5px;
+}
+
+.credit-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: linear-gradient(90deg, var(--text-muted) 0%, #f97316 45%, #e5322d 55%, var(--text-muted) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: creditSweep 5.5s ease-in-out infinite;
+}
+
+.footer-credit .footer-wordmark {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, #e5322d 0%, #f97316 25%, #ec4899 50%, #6366f1 75%, #e5322d 100%);
+  background-size: 260% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brandShimmer 4.6s linear infinite, creditFloat 3.8s ease-in-out infinite;
+  display: inline-block;
+}
+
+.footer-credit::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #e5322d 25%, #f97316 55%, #ec4899 80%, transparent 100%);
+  background-size: 220% 100%;
+  animation: creditLineFlow 3.6s linear infinite, underlineBreath 2.8s ease-in-out infinite;
+}
+
+@keyframes creditSweep {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+@keyframes creditFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes creditLineFlow {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credit-label,
+  .footer-credit .footer-wordmark,
+  .footer-credit::after {
+    animation: none;
+  }
+}
+
