@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://chao-khanin-tipomia.in/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e5322d'/%3E%3Cpath d='M14 27v10M23 18v28M32 12v40M41 21v22M50 27v10' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="/styles.css?v=12" />
   <!-- Optional Google AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your ID when approved -->
   <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
   <script type="application/ld+json">
@@ -73,6 +73,10 @@
       </nav>
 
       <div class="header-right">
+        <button id="headerMusicBtn" class="music-header-btn" onclick="SiteMusic.toggle()" title="Play: JTF — AAI JONG LAO (The Golden Era)" aria-pressed="false">
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-btn-label" id="headerMusicLabel">Aai Jong Lao</span>
+        </button>
         <button class="install-app-btn" onclick="PwaInstall.trigger()" title="Install Chao Khanin Tipomia as an offline app">⬇ Install App</button>
         <button id="langToggleBtn" class="lang-toggle-btn" onclick="App.toggleLang()" title="Switch English / Hindi">हिंदी</button>
         <div class="offline-badge" title="46 tools running completely offline on your device">
@@ -652,7 +656,7 @@
   <script src="/pdf-tools.js?v=7"></script>
   <script src="/img-tools.js?v=7"></script>
   <script src="/pro-tools.js?v=7"></script>
-  <script src="/extra-tools.js?v=11"></script>
+  <script src="/extra-tools.js?v=12"></script>
   <script src="/app.js?v=10"></script>
 </body>
 </html>

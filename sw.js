@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chao-khanin-tipomia-v11';
+const CACHE_NAME = 'chao-khanin-tipomia-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './pro-tools.js',
   './extra-tools.js',
   './manifest.json',
+  './media/aai-jong-lao.mp3',
   './vendor/lame.min.js',
   './vendor/pdf-lib.min.js',
   './vendor/pdf-encrypt.umd.js',

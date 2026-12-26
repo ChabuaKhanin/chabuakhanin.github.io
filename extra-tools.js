@@ -781,9 +781,56 @@
     },
   };
 
+  /* ---------- Header Background Song Player (100% Local MP3) ---------- */
+  const SiteMusic = {
+    audio: null,
+    playing: false,
+    src: '/media/aai-jong-lao.mp3',
+    ensure() {
+      if (this.audio) return this.audio;
+      const a = new Audio(this.src);
+      a.loop = true;
+      a.preload = 'metadata';
+      a.volume = 0.6;
+      a.addEventListener('play', () => this.sync(true));
+      a.addEventListener('pause', () => this.sync(false));
+      a.addEventListener('ended', () => this.sync(false));
+      this.audio = a;
+      return a;
+    },
+    sync(isPlaying) {
+      this.playing = isPlaying;
+      const btn = document.getElementById('headerMusicBtn');
+      const lbl = document.getElementById('headerMusicLabel');
+      if (btn) {
+        btn.classList.toggle('playing', isPlaying);
+        btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+        btn.title = isPlaying
+          ? 'Pause: JTF — AAI JONG LAO (The Golden Era)'
+          : 'Play: JTF — AAI JONG LAO (The Golden Era)';
+      }
+      if (lbl) lbl.textContent = isPlaying ? 'Playing…' : 'Aai Jong Lao';
+    },
+    async toggle() {
+      const a = this.ensure();
+      if (!a.paused) {
+        a.pause();
+        toast('Music paused', 'info', 1400);
+        return;
+      }
+      try {
+        await a.play();
+        toast('Now playing: Aai Jong Lao 🎵', 'success', 2200);
+      } catch (_) {
+        toast('Tap again to play music', 'info', 1800);
+      }
+    },
+  };
+
   window.ExtraTools = ExtraTools;
   window.Chain = Chain;
   window.PwaInstall = PwaInstall;
   window.SiteModals = SiteModals;
   window.SeoRouter = SeoRouter;
+  window.SiteMusic = SiteMusic;
 })();
