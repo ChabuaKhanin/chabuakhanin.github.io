@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chao-khanin-tipomia-v13';
+const CACHE_NAME = 'chao-khanin-tipomia-v14';
 const ASSETS = [
   './',
   './index.html',
