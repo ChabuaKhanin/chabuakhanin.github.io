@@ -3161,6 +3161,16 @@ input[type="range"] {
   box-shadow: 0 4px 14px rgba(229, 50, 45, 0.32);
 }
 
+.music-header-btn.waiting-tap {
+  border-color: rgba(229, 50, 45, 0.55);
+  animation: musicPulseRing 2s ease-in-out infinite;
+}
+
+@keyframes musicPulseRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 50, 45, 0.25); }
+  50% { box-shadow: 0 0 0 5px rgba(229, 50, 45, 0); }
+}
+
 .eq-bars {
   display: inline-flex;
   align-items: flex-end;

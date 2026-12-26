@@ -785,12 +785,14 @@
   const SiteMusic = {
     audio: null,
     playing: false,
+    userPaused: false,
     src: '/media/aai-jong-lao.mp3',
+    _unlockBound: null,
     ensure() {
       if (this.audio) return this.audio;
       const a = new Audio(this.src);
       a.loop = true;
-      a.preload = 'metadata';
+      a.preload = 'auto';
       a.volume = 0.6;
       a.addEventListener('play', () => this.sync(true));
       a.addEventListener('pause', () => this.sync(false));
@@ -804,6 +806,7 @@
       const lbl = document.getElementById('headerMusicLabel');
       if (btn) {
         btn.classList.toggle('playing', isPlaying);
+        if (isPlaying) btn.classList.remove('waiting-tap');
         btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
         btn.title = isPlaying
           ? 'Pause: JTF — AAI JONG LAO (The Golden Era)'
@@ -811,13 +814,52 @@
       }
       if (lbl) lbl.textContent = isPlaying ? 'Playing…' : 'Aai Jong Lao';
     },
+    clearUnlock() {
+      if (!this._unlockBound) return;
+      ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => {
+        document.removeEventListener(ev, this._unlockBound, true);
+      });
+      this._unlockBound = null;
+      const btn = document.getElementById('headerMusicBtn');
+      if (btn) btn.classList.remove('waiting-tap');
+    },
+    async autoStart() {
+      if (this.userPaused) return;
+      const a = this.ensure();
+      try {
+        await a.play();
+        this.clearUnlock();
+      } catch (_) {
+        // Modern browsers block unmuted autoplay before first user gesture;
+        // arm a one-time capture listener so any tap/click/key starts it immediately.
+        const btn = document.getElementById('headerMusicBtn');
+        if (btn) btn.classList.add('waiting-tap');
+        if (!this._unlockBound) {
+          this._unlockBound = async (e) => {
+            if (e && e.target && e.target.closest && e.target.closest('#headerMusicBtn')) {
+              this.clearUnlock();
+              return;
+            }
+            this.clearUnlock();
+            if (this.userPaused || !a.paused) return;
+            try { await a.play(); } catch (_) {}
+          };
+          ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => {
+            document.addEventListener(ev, this._unlockBound, { capture: true, passive: true });
+          });
+        }
+      }
+    },
     async toggle() {
+      this.clearUnlock();
       const a = this.ensure();
       if (!a.paused) {
+        this.userPaused = true;
         a.pause();
         toast('Music paused', 'info', 1400);
         return;
       }
+      this.userPaused = false;
       try {
         await a.play();
         toast('Now playing: Aai Jong Lao 🎵', 'success', 2200);

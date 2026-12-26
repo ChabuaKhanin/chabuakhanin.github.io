@@ -1713,6 +1713,7 @@
       Converter.init();
       if (window.PwaInstall) window.PwaInstall.init();
       if (window.SeoRouter) window.SeoRouter.init();
+      if (window.SiteMusic) window.SiteMusic.autoStart();
 
       window.addEventListener('keydown', (e) => {
         if (e.code === 'Escape') { this.toggleMegaMenu(false); window.SiteModals?.close(); }
