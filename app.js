@@ -1286,6 +1286,7 @@
       if (this.current === 'pdf-tool' && view !== 'pdf-tool' && window.PdfTools) window.PdfTools.stopCamera();
       if (this.current === 'pro-tool' && view !== 'pro-tool' && window.ProTools) window.ProTools.stopCamera();
       if (this.current === 'extra-tool' && view !== 'extra-tool' && window.ExtraTools) window.ExtraTools.stopRecordingResources();
+      if (this.current === 'video-tool' && view !== 'video-tool' && window.VideoTools) window.VideoTools.cleanupPreview();
       this.current = view;
       document.querySelectorAll('.view').forEach((el) => el.classList.remove('active'));
       const target = document.getElementById(`view-${view}`);
@@ -1297,7 +1298,8 @@
         const matchImg = view === 'img-tool' && window.ImgTools && btn.dataset.nav === window.ImgTools.activeId;
         const matchPro = view === 'pro-tool' && window.ProTools && btn.dataset.nav === window.ProTools.activeId;
         const matchExt = view === 'extra-tool' && window.ExtraTools && btn.dataset.nav === window.ExtraTools.activeId;
-        btn.classList.toggle('active', matchView || matchPdf || matchImg || matchPro || matchExt);
+        const matchVid = view === 'video-tool' && window.VideoTools && btn.dataset.nav === window.VideoTools.activeId;
+        btn.classList.toggle('active', matchView || matchPdf || matchImg || matchPro || matchExt || matchVid);
       });
 
       this.toggleMegaMenu(false);
@@ -1305,7 +1307,7 @@
       if (view === 'cutter' && Cutter.buffer) {
         setTimeout(() => Cutter.syncUI(), 50);
       }
-      if (view === 'home' && window.SeoRouter) window.SeoRouter.push('/', 'Chao Khanin Tipomia — 46 Free Offline Tools');
+      if (view === 'home' && window.SeoRouter) window.SeoRouter.push('/', 'Chao Khanin Tipomia — 51 Free Offline Tools');
       else if (['cutter', 'merger', 'compressor', 'converter'].includes(view) && window.SeoRouter && window.SeoRouter.pushByTool) window.SeoRouter.pushByTool('audio', view);
     },
 
@@ -1315,35 +1317,35 @@
     lang: 'en',
     i18n: {
       en: {
-        navAll: 'All Tools', navAudio: 'Audio', navPdf: 'PDF Suite', navImg: 'Image Suite', navUtils: 'Utilities',
-        offlineBadge: '100% Offline', megaTitle: 'All 46 Studio Tools',
-        heroTitle: 'Every <span class="accent-text">Audio, PDF &amp; Image</span> tool in one place.',
-        ctaBrowse: 'Browse All 46 Tools', ctaMenu: 'Quick Menu ☰',
-        tabAll: 'All (46)', tabAudio: 'Audio (6)', tabPdf: 'PDF Suite (22)', tabImg: 'Image Suite (14)', tabUtils: 'Utilities (4)',
-        searchPh: 'Search 46 tools… e.g. lock, mic, video, qr',
-        howTitle: 'One studio, zero uploads', howSub: 'Every Audio, PDF, Image & Utility tool runs directly inside your browser.',
-        step1Title: 'Pick any tool', step1Desc: 'Choose from 6 Audio, 22 PDF, 14 Image & 4 Smart Utilities — or pin favorites with ★.',
-        step2Title: 'Drop files locally', step2Desc: 'Preview waveforms, PDF pages, photos, QR codes, or ZIP contents — all offline with built-in demos.',
+        navAll: 'All Tools', navAudio: 'Audio', navVideo: 'Video', navPdf: 'PDF Suite', navImg: 'Image Suite', navUtils: 'Utilities',
+        offlineBadge: '100% Offline', megaTitle: 'All 51 Studio Tools',
+        heroTitle: 'Every <span class="accent-text">Audio, Video, PDF &amp; Image</span> tool in one place.',
+        ctaBrowse: 'Browse All 51 Tools', ctaMenu: 'Quick Menu ☰',
+        tabAll: 'All (51)', tabAudio: 'Audio (6)', tabVideo: 'Video (5)', tabPdf: 'PDF Suite (22)', tabImg: 'Image Suite (14)', tabUtils: 'Utilities (4)',
+        searchPh: 'Search 51 tools… e.g. video, trim, lock, qr',
+        howTitle: 'One studio, zero uploads', howSub: 'Every Audio, Video, PDF, Image & Utility tool runs directly inside your browser.',
+        step1Title: 'Pick any tool', step1Desc: 'Choose from 6 Audio, 5 Video, 22 PDF, 14 Image & 4 Smart Utilities — or pin favorites with ★.',
+        step2Title: 'Drop files locally', step2Desc: 'Preview waveforms, videos, PDF pages, photos, QR codes, or ZIP contents — all offline with built-in demos.',
         step3Title: 'Chain & download', step3Desc: 'Export real files or click a Next-Step chip to send straight into another tool without re-uploading.',
         faqTitle: 'Frequently asked questions', favTitle: 'Pinned Favorites',
         faqWhatQ: 'What can I do with Chao Khanin Tipomia?',
-        faqWhatA: 'Cut, merge, compress, record voice, extract Video to MP3, lock PDFs with AES-256, resize Exam Photos to exact KB, make UPI QR codes & edit photos — 100% offline.',
+        faqWhatA: 'Trim & compress videos, mute/replace video audio, make GIFs, cut/merge audio, record voice, lock PDFs with AES-256, resize Exam Photos to exact KB, make UPI QR codes & edit photos — 100% offline.',
         creditBy: 'Build & Designed by',
       },
       hi: {
-        navAll: 'सभी टूल्स', navAudio: 'ऑडियो', navPdf: 'PDF टूल्स', navImg: 'इमेज टूल्स', navUtils: 'यूटिलिटीज़',
-        offlineBadge: '100% ऑफ़लाइन', megaTitle: 'सभी 46 स्टूडियो टूल्स',
-        heroTitle: 'सभी <span class="accent-text">Audio, PDF और Image</span> टूल्स एक ही जगह।',
-        ctaBrowse: 'सभी 46 टूल्स देखें', ctaMenu: 'क्विक मेन्यू ☰',
-        tabAll: 'सभी (46)', tabAudio: 'ऑडियो (6)', tabPdf: 'PDF (22)', tabImg: 'इमेज (14)', tabUtils: 'यूटिलिटी (4)',
-        searchPh: '46 टूल्स खोजें… जैसे lock, mic, video, qr',
-        howTitle: 'एक स्टूडियो, बिना अपलोड', howSub: 'हर Audio, PDF, Image और Utility टूल सीधे आपके ब्राउज़र में चलता है।',
-        step1Title: 'कोई भी टूल चुनें', step1Desc: '6 ऑडियो, 22 PDF, 14 इमेज और 4 स्मार्ट यूटिलिटी — या ★ से पसंदीदा पिन करें।',
-        step2Title: 'फ़ाइल लोड करें', step2Desc: 'वेवफ़ॉर्म, PDF पेज, फोटो, QR या ZIP देखें — बिल्ट-इन सैंपल के साथ तुरंत टेस्ट करें।',
+        navAll: 'सभी टूल्स', navAudio: 'ऑडियो', navVideo: 'वीडियो', navPdf: 'PDF टूल्स', navImg: 'इमेज टूल्स', navUtils: 'यूटिलिटीज़',
+        offlineBadge: '100% ऑफ़लाइन', megaTitle: 'सभी 51 स्टूडियो टूल्स',
+        heroTitle: 'सभी <span class="accent-text">Audio, Video, PDF और Image</span> टूल्स एक ही जगह।',
+        ctaBrowse: 'सभी 51 टूल्स देखें', ctaMenu: 'क्विक मेन्यू ☰',
+        tabAll: 'सभी (51)', tabAudio: 'ऑडियो (6)', tabVideo: 'वीडियो (5)', tabPdf: 'PDF (22)', tabImg: 'इमेज (14)', tabUtils: 'यूटिलिटी (4)',
+        searchPh: '51 टूल्स खोजें… जैसे video, lock, mic, qr',
+        howTitle: 'एक स्टूडियो, बिना अपलोड', howSub: 'हर Audio, Video, PDF, Image और Utility टूल सीधे आपके ब्राउज़र में चलता है।',
+        step1Title: 'कोई भी टूल चुनें', step1Desc: '6 ऑडियो, 5 वीडियो, 22 PDF, 14 इमेज और 4 स्मार्ट यूटिलिटी — या ★ से पसंदीदा पिन करें।',
+        step2Title: 'फ़ाइल लोड करें', step2Desc: 'वेवफ़ॉर्म, वीडियो, PDF पेज, फोटो, QR या ZIP देखें — बिल्ट-इन सैंपल के साथ तुरंत टेस्ट करें।',
         step3Title: 'चेन करें व डाउनलोड करें', step3Desc: 'सीधे डाउनलोड करें या Next-Step बटन से दूसरे टूल में तुरंत भेजें।',
         faqTitle: 'अक्सर पूछे जाने वाले सवाल', favTitle: 'पिन किए गए पसंदीदा टूल्स',
         faqWhatQ: 'Chao Khanin Tipomia पर मैं क्या-क्या कर सकता हूँ?',
-        faqWhatA: 'ऑडियो कट/मर्ज, वॉयस रिकॉर्डर, Video to MP3, PDF पासवर्ड लॉक (AES-256), साइन व वॉटरमार्क, एग्जाम फोटो (exact KB), UPI QR और फोटो एडिट — सब 100% ऑफ़लाइन।',
+        faqWhatA: 'वीडियो ट्रिम/कंप्रेस व GIF, वीडियो ऑडियो म्यूट/बदलना, ऑडियो कट/मर्ज, वॉयस रिकॉर्डर, PDF लॉक (AES-256), एग्जाम फोटो (exact KB), UPI QR और फोटो एडिट — सब 100% ऑफ़लाइन।',
         creditBy: 'डिज़ाइन और निर्माण:',
       },
     },
@@ -1403,11 +1405,12 @@
         { id: 'compressor', title: 'Audio Compressor', accent: '#16a34a', soft: 'var(--green-soft)', badge: 'Size Saver', desc: 'Shrink audio up to 97% smaller with A/B preview.', act: "App.go('compressor')", icon: '↘' },
         { id: 'converter', title: 'Audio Converter', accent: '#7c3aed', soft: 'var(--purple-soft)', badge: 'MP3 ↔ WAV', desc: 'Convert between MP3 and lossless 16-bit WAV.', act: "App.go('converter')", icon: '⇄' },
       ];
+      const video = (window.VideoTools ? window.VideoTools.list : []).map((t) => ({ ...t, act: `VideoTools.open('${t.id}')` }));
       const pdf = (window.PdfTools ? window.PdfTools.list : []).map((t) => ({ ...t, act: `PdfTools.open('${t.id}')` }));
       const img = (window.ImgTools ? window.ImgTools.list : []).map((t) => ({ ...t, act: `ImgTools.open('${t.id}')` }));
       const pro = (window.ProTools ? window.ProTools.list : []).map((t) => ({ ...t, act: `ProTools.open('${t.id}')` }));
       const ext = (window.ExtraTools ? window.ExtraTools.list : []).map((t) => ({ ...t, act: `ExtraTools.open('${t.id}')` }));
-      return [...audio, ...pdf, ...img, ...pro, ...ext];
+      return [...audio, ...video, ...pdf, ...img, ...pro, ...ext];
     },
     renderFavorites() {
       const host = document.getElementById('favorites-host');
@@ -1457,7 +1460,7 @@
       document.querySelectorAll('.filter-tab').forEach((t) => {
         t.classList.toggle('active', t.dataset.cat === cat);
       });
-      const navMap = { all: 'home', audio: 'audio-tab', pdf: 'pdf-tab', image: 'img-tab', utils: 'utils-tab' };
+      const navMap = { all: 'home', audio: 'audio-tab', video: 'video-tab', pdf: 'pdf-tab', image: 'img-tab', utils: 'utils-tab' };
       const activeNav = navMap[cat] || 'home';
       document.querySelectorAll('.nav-links .nav-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.nav === activeNav);
@@ -1490,6 +1493,7 @@
           cat === 'all' ||
           cat === bCat ||
           (cat === 'audio' && audioCats.includes(bCat)) ||
+          (cat === 'video' && bCat === 'video') ||
           (cat === 'pdf' && pdfCats.includes(bCat)) ||
           (cat === 'image' && imgCats.includes(bCat)) ||
           (cat === 'utils' && bCat === 'pro-utils');
@@ -1538,6 +1542,7 @@
 
       const extList = window.ExtraTools ? window.ExtraTools.list : [];
       const audioExtraCats = [{ key: 'audio-extra', label: 'Video & Voice Audio Tools', color: '#db2777' }];
+      const videoCats = [{ key: 'video', label: 'Video Editing Studio', color: '#ea580c' }];
       const pdfCats = [
         { key: 'organize', label: 'Organize PDF', color: '#e5322d' },
         { key: 'optimize', label: 'Optimize PDF', color: '#16a34a' },
@@ -1582,6 +1587,7 @@
         </div>
       `;
 
+      const videoList = (window.VideoTools ? window.VideoTools.list : []).map((t) => ({ ...t, _opener: 'VideoTools.open' }));
       const pdfList = (window.PdfTools ? window.PdfTools.list : []).map((t) => ({ ...t, _opener: 'PdfTools.open' }));
       const imgList = [
         ...(window.ImgTools ? window.ImgTools.list : []).map((t) => ({ ...t, _opener: 'ImgTools.open' })),
@@ -1595,6 +1601,8 @@
 
       const aHost = document.getElementById('audio-extra-host');
       if (aHost) aHost.innerHTML = audioExtraCats.map((c) => renderBlock(c, audioExtraList, 'audio video mp3 mic recorder')).join('');
+      const vHost = document.getElementById('video-catalog-host');
+      if (vHost) vHost.innerHTML = videoCats.map((c) => renderBlock(c, videoList, 'video trim cut compress mute audio gif snapshot filter rotate')).join('');
       const pdfHost = document.getElementById('pdf-catalog-host');
       if (pdfHost) pdfHost.innerHTML = pdfCats.map((c) => renderBlock(c, pdfList.filter((t) => t.cat === c.key), 'pdf')).join('');
       const imgHost = document.getElementById('img-catalog-host');
@@ -1640,7 +1648,7 @@
             </div>
           `;
         }).join('');
-        mega.innerHTML = audioHtml + renderMega(pdfCats, pdfList) + renderMega(imgCats, imgList) + renderMega(proCats, proList);
+        mega.innerHTML = audioHtml + renderMega(videoCats, videoList) + renderMega(pdfCats, pdfList) + renderMega(imgCats, imgList) + renderMega(proCats, proList);
       }
 
       this.renderFavorites();

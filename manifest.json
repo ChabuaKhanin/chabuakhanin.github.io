@@ -1,7 +1,7 @@
 {
   "name": "Khanin Studio",
   "short_name": "Khanin Studio",
-  "description": "46 free offline Audio, PDF, Image & Utility tools: AES-256 PDF Lock, Video to MP3, Voice Recorder, Exam Photo KB maker, UPI QR, ZIP.",
+  "description": "51 free offline Audio, Video Editing, PDF, Image & Utility tools: Video Cutter/Compressor/GIF, AES-256 PDF Lock, Exam Photo KB maker, UPI QR, ZIP.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f6f7fb",

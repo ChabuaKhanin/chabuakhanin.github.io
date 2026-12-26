@@ -585,6 +585,11 @@
       if (target === 'protect-pdf') await window.ExtraTools.loadProtectFile(f);
       else if (target === 'video-to-mp3') await window.ExtraTools.loadVideoFile(f);
     },
+    async toVideo(target) {
+      const f = this.fileFromLast(); if (!f) return;
+      window.VideoTools.open(target);
+      await window.VideoTools.loadFile(f);
+    },
   };
 
   /* ---------- PWA "Install as App" Manager ---------- */
@@ -625,7 +630,7 @@
         title.textContent = 'Privacy Policy';
         host.innerHTML = `
           <div class="legal-copy">
-            <p><strong>Zero Uploads Guarantee:</strong> All 46 tools on ${esc(cfg.siteName)} process Audio, PDF, Image, Exam Photos, Signatures, and QR codes <strong>100% locally inside your browser</strong>. 0 bytes of your files are uploaded to any server.</p>
+            <p><strong>Zero Uploads Guarantee:</strong> All 51 tools on ${esc(cfg.siteName)} process Audio, Video, PDF, Image, Exam Photos, Signatures, and QR codes <strong>100% locally inside your browser</strong>. 0 bytes of your files are uploaded to any server.</p>
             <p><strong>Local Storage:</strong> We only save your theme preference (Light/Dark), language (English/Hindi), and Pinned Favorites (<code>★</code>) inside your own browser's <code>localStorage</code>.</p>
             <p><strong>Advertising &amp; Cookies (Optional):</strong> If Google AdSense is enabled in the future, Google may use cookies to serve relevant ads. You can manage ad preferences anytime in Google Ad Settings.</p>
             <p><strong>Contact:</strong> ${esc(cfg.contactEmail)}</p>
@@ -635,7 +640,7 @@
         host.innerHTML = `
           <div class="legal-copy">
             <p>By using ${esc(cfg.siteName)}, you agree to use these free offline tools lawfully and only with files you own or have permission to edit.</p>
-            <p>All tools are provided "as is" without warranties. Always keep backups of important original documents and audio files.</p>
+            <p>All tools are provided "as is" without warranties. Always keep backups of important original documents and audio/video files.</p>
             <p>You retain 100% ownership and copyright of every file you process or export using our studio.</p>
           </div>`;
       } else if (kind === 'contact') {
@@ -652,7 +657,7 @@
         title.textContent = 'Buy Me a Chai ☕';
         host.innerHTML = `
           <div style="text-align:center;">
-            <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">Loving these 46 free offline tools? Support ${esc(cfg.siteName)} with a quick UPI chai!</p>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">Loving these 51 free offline tools? Support ${esc(cfg.siteName)} with a quick UPI chai!</p>
             <div class="img-stage-wrap" style="max-width:260px;margin:0 auto 12px;background:#fff;"><canvas id="chai-qr-canvas" width="220" height="220"></canvas></div>
             <div class="result-stats" style="margin:6px auto 14px;"><span>UPI: ${esc(cfg.upiId)}</span></div>
             <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
@@ -727,6 +732,11 @@
     '/upi-qr-generator': { type: 'pro', id: 'qr-generator', title: 'UPI QR Code Generator — Free Offline (Wi-Fi, WhatsApp, Link)' },
     '/qr-scanner': { type: 'pro', id: 'qr-scanner', title: 'QR Code Scanner Free Offline — Camera & Image' },
     '/zip-tool': { type: 'pro', id: 'zip-tool', title: 'ZIP Creator & Extractor Free Offline' },
+    '/video-cutter': { type: 'video', id: 'video-cutter', title: 'Video Cutter & Trimmer Free Offline — Chao Khanin Tipomia' },
+    '/video-compressor': { type: 'video', id: 'video-compressor', title: 'Video Compressor Free Offline — Shrink MP4/WebM Size' },
+    '/mute-video-audio': { type: 'video', id: 'video-audio', title: 'Mute Video or Replace Song Free Offline' },
+    '/video-rotate-filters': { type: 'video', id: 'video-edit', title: 'Video Rotate, Flip & Color Filters Free Offline' },
+    '/video-to-gif': { type: 'video', id: 'video-gif', title: 'Video to GIF & HD Snapshot Free Offline' },
     '/video-to-mp3': { type: 'extra', id: 'video-to-mp3', title: 'Video to MP3 Extractor Free Offline' },
     '/voice-recorder': { type: 'extra', id: 'voice-recorder', title: 'Voice Recorder Online Free Offline — Record & Trim MP3' },
     '/before-after-compare': { type: 'extra', id: 'compare-img', title: 'Before & After Image Comparison Slider Free Offline' },
@@ -757,6 +767,7 @@
       document.title = r.title;
       setTimeout(() => {
         if (r.type === 'audio') window.App.go(r.id);
+        else if (r.type === 'video') window.VideoTools.open(r.id);
         else if (r.type === 'pdf') window.PdfTools.open(r.id);
         else if (r.type === 'img') window.ImgTools.open(r.id);
         else if (r.type === 'pro') window.ProTools.open(r.id);

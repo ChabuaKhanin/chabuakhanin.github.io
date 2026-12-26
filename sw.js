@@ -1,9 +1,10 @@
-const CACHE_NAME = 'chao-khanin-tipomia-v14';
+const CACHE_NAME = 'chao-khanin-tipomia-v15';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './video-tools.js',
   './pdf-tools.js',
   './img-tools.js',
   './pro-tools.js',
